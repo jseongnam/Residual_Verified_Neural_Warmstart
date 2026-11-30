@@ -6,6 +6,8 @@ Research code for **Residual-Verified Global Neural Warm Starts for Evaluation-E
 
 ## How the solver works
 
+[![RV-GC solver framework showing neural initialization, safeguarded Newton refinement, and residual verification](docs/figures/framework.png)](docs/figures/framework.pdf)
+
 The goal is to find a real root of a scalar nonlinear equation within a supplied interval while limiting the number of function evaluations. The RV–GC solver has three steps.
 
 1. A neural initializer reads the symbolic equation and its numerical parameters and proposes a starting center. This step requires no evaluations of the target function.
