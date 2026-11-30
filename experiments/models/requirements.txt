@@ -1,0 +1,5 @@
+# Install the CUDA-enabled PyTorch build for your existing server separately.
+# Tested here on CPU; code targets Python >=3.8 and PyTorch >=2.2.
+torch>=2.2
+numpy>=1.24,<2
+scipy>=1.10

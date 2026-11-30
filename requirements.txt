@@ -1,0 +1,3 @@
+-r experiments/models/requirements.txt
+pandas>=2
+mpmath>=1.2

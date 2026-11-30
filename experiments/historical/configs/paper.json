@@ -1,0 +1,60 @@
+{
+  "python": "python3",
+  "paths": {
+    "project_root": "/root/project/dataset/math_agent_0731",
+    "stage2_root": "/root/project/dataset/rvnws_revision/results/global_center_finalization/fresh_stage2",
+    "current_train_data": "/root/project/dataset/math_agent_0731/interval_model/interval_data_complex_smoke_r64",
+    "output_root": "/root/project/dataset/rvnws_revision/results/affine_leakage_complete"
+  },
+  "training_seeds": [1234, 2026, 3407, 7777, 10001],
+  "existing_full_checkpoint_globs": [
+    "/root/project/dataset/rvnws_revision/results/global_training_multiseed_stage4/training/seed_*/best.pt"
+  ],
+  "independent_affine": {
+    "train_seed": 9137301,
+    "test_draw_seeds": [9137401, 9137402, 9137403],
+    "num_shards": 20,
+    "train_per_shard": 50000,
+    "test_per_shard": 5000,
+    "workers": 20,
+    "max_abs_root": 48.0,
+    "independent_b_max": 24.0,
+    "compressed": false
+  },
+  "training": {
+    "model": "transformer",
+    "top_k": 25,
+    "d_model": 160,
+    "batch_size": 2048,
+    "num_workers": 2,
+    "epochs": 300,
+    "patience": 30,
+    "lr": 0.0003,
+    "weight_decay": 0.0001
+  },
+  "gauge_randomization": {
+    "seed": 552901,
+    "q_max": 24.0
+  },
+  "training_groups": [
+    "current_noaffine",
+    "independent_full",
+    "independent_noaffine",
+    "gauge_full",
+    "gauge_noaffine"
+  ],
+  "evaluation": {
+    "device": "cuda",
+    "interval_batch_size": 4096,
+    "max_samples": 0,
+    "tol": 1e-10,
+    "maxiter": 20,
+    "budgets": [1, 9, 10],
+    "permute_affine": true,
+    "run_classical": true,
+    "classical_methods": "newton_multistart,secant_multistart,hybrid_classical",
+    "classical_grid_points": 129,
+    "bootstrap_repeats": 2000
+  },
+  "run_current_stage2_affine_replay": true
+}

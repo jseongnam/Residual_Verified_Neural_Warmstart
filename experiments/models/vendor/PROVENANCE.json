@@ -1,0 +1,35 @@
+{
+  "source_archive": "results_to_review_affine_full_v1.zip; root-conditioned generator from IEEE_Access_Affine_Full_Revision_v3(1).zip",
+  "policy": "Vendor files retained except one documented Python 3.8 dictionary-merge compatibility patch; gauge scripts not included.",
+  "sha256": {
+    "vendor/convert_to_program_shards.py": "1cd0de927a9af4a969e364b696e3c9f3c64b91bbdffd4d6bf073a63e0c7e734a",
+    "vendor/matched_core.py": "b6a5cc6c5a3cfb48484bf975bff33b9a238309d5cfe47481816bca04343c914f",
+    "vendor/core_sources/evaluate_global_local_pipeline.py": "8e2da8de5b58f32136d062e6567e5bf8027d510466f4394d2347352f31a55ae1",
+    "vendor/core_sources/evaluate_program_global_local_pipeline.py": "1f6edbe05ad38ac96720371e092fb7f5fde7209002d20489519419d48ad84a29",
+    "vendor/core_sources/train_global_interval_program.py": "ce2a84c331f14a276d766ec6150fe4b7ed41e75c82fdf7eee6d2bab16569c03e",
+    "vendor/core_sources/complex_equation_runtime.py": "2f35982fd5d67e40aa683ce3dba08f93da502badadc773f7ca8d65d93ebd182e",
+    "vendor/core_sources/expression_program.py": "de41a53ab34ddeed562f549c3b4555a93c9382bcb4a5a47405d8ae41be37498f",
+    "vendor/core_sources/generate_root_conditioned.py": "979da4601a45115c45483f68733c91d41cbd19f549e622b818a7a6fca8cb6253",
+    "vendor/core_sources/benchmark_classical_root_baselines.py": "f8e68db808b2012cb4af57ac938421206f217e95d1835d919b4eb9af5a8dfc35",
+    "vendor/core_sources/generate_realworld_equation_testset.py": "068b985ac0612cbfe6c86a59a6ba9089b2fef15790498ad7e27bee14f4e6cfed"
+  },
+  "upstream_sha256": {
+    "vendor/convert_to_program_shards.py": "1cd0de927a9af4a969e364b696e3c9f3c64b91bbdffd4d6bf073a63e0c7e734a",
+    "vendor/matched_core.py": "b6a5cc6c5a3cfb48484bf975bff33b9a238309d5cfe47481816bca04343c914f",
+    "vendor/core_sources/evaluate_global_local_pipeline.py": "8e2da8de5b58f32136d062e6567e5bf8027d510466f4394d2347352f31a55ae1",
+    "vendor/core_sources/evaluate_program_global_local_pipeline.py": "1f6edbe05ad38ac96720371e092fb7f5fde7209002d20489519419d48ad84a29",
+    "vendor/core_sources/train_global_interval_program.py": "3ddc8bf5a5560e64f0baab7c92628ffa4dceba53181a881d48c019b61c4ce512",
+    "vendor/core_sources/complex_equation_runtime.py": "2f35982fd5d67e40aa683ce3dba08f93da502badadc773f7ca8d65d93ebd182e",
+    "vendor/core_sources/expression_program.py": "de41a53ab34ddeed562f549c3b4555a93c9382bcb4a5a47405d8ae41be37498f",
+    "vendor/core_sources/generate_root_conditioned.py": "979da4601a45115c45483f68733c91d41cbd19f549e622b818a7a6fca8cb6253",
+    "vendor/core_sources/benchmark_classical_root_baselines.py": "f8e68db808b2012cb4af57ac938421206f217e95d1835d919b4eb9af5a8dfc35",
+    "vendor/core_sources/generate_realworld_equation_testset.py": "068b985ac0612cbfe6c86a59a6ba9089b2fef15790498ad7e27bee14f4e6cfed"
+  },
+  "compatibility_patches": [
+    {
+      "file": "vendor/core_sources/train_global_interval_program.py",
+      "change": "Replace dict union with dict(..., n=total_n) in evaluate(); metric values unchanged.",
+      "reason": "Python 3.8 has no dict | dict operator."
+    }
+  ]
+}
